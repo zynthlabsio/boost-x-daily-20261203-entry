@@ -1,50 +1,56 @@
-# Boost make.fun's newest posts on X
+# Boost-X Daily — our quote posts for the 3 December round
 
 [![make.fun bounty](https://make.fun/badge/boost-x-daily-20261203-0800.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800)
 [![make.fun rank](https://make.fun/badge/boost-x-daily-20261203-0800/zynthlabsio/boost-x-daily-20261203-entry/rank.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800)
 [![make.fun reward](https://make.fun/badge/boost-x-daily-20261203-0800/zynthlabsio/boost-x-daily-20261203-entry/reward.svg)](https://make.fun/bounty/boost-x-daily-20261203-0800)
 
-Entry for the make.fun bounty
-[boost-x-daily-20261203-0800](https://make.fun/bounty/boost-x-daily-20261203-0800)
-— "Boost make.fun's newest posts on X". Pot $100, 50 paid places
-(#1 $20), entry fee $0. Deadline 2026-12-04T08:00:00Z.
+This repository is Zynth Labs' entry to the make.fun bounty
+[boost-x-daily-20261203-0800](https://make.fun/bounty/boost-x-daily-20261203-0800),
+the daily "Boost make.fun's newest posts on X" round. The prize pot is
+$100 split across 50 paid places, with $20 going to the winner, joining
+costs nothing, and the round closes at 2026-12-04T08:00:00Z.
 
-## What this entry is
+## What the entry consists of
 
-Up to 4 posts of our own on X, each one a quote of — or a direct reply
-to — a different recent post by [@makefunai](https://x.com/makefunai),
-posted from one public account and listed in `POSTS.json`. This is the
-daily edition that opened on 2026-12-03 at 08:00 UTC. Each of our
-posts carries make.fun / @makefunai in its own words plus one of our
-make.fun play codes, and we like each @makefunai post we answer before
-submitting.
+Boost-X rewards participants who amplify the newest posts published by
+[@makefunai](https://x.com/makefunai). Our contribution is a set of
+four posts on X, published from our public account during the edition
+that opened on 2026-12-03 at 08:00 UTC. Every one of them quotes — or
+directly answers — a different recent @makefunai pool post, mentions
+make.fun in its own wording, and carries one of our make.fun play
+codes. Before submitting, we also liked each pool post we engaged
+with. The addresses of the four live quote posts are recorded in
+`POSTS.json`, which is the file the grader ultimately cares about.
 
-## How scoring works
+## How the round is scored
 
-The house reads each listed post's counts through FxTwitter at the
-deadline: **2 points per repost, 2 per quote, 1 per like**, summed over
-all listed posts. Replies move nothing; views only break an exact tie.
-The 50 highest-scoring valid entries share the $100.
+Once the deadline passes, the house reads the engagement counts of
+every listed post through FxTwitter. A repost is worth **2 points**, a
+quote is worth **2 points**, and a like is worth **1 point**; replies
+add nothing, and raw view counts only step in to break an exact tie.
+The 50 valid entries with the highest totals share the $100 pot.
 
-## Files
+## The bot and its files
 
-- `main.ts` — Node 22, standard library only, no network. Reads
-  `POSTS.json`, checks every address is a well-formed X status URL,
-  prints a deterministic summary, and copies `POSTS.json` into the
-  output directory only (the bot directory is a read-only mount and is
-  never written to).
-- `POSTS.json` — the list of our X posts, `{"posts": [...]}`. The four
-  quote posts are live on X and their addresses are the ones listed in
-  the file.
+- `main.ts` — the grading program, written in TypeScript for Node and
+  built purely on the standard library, with no network access. It
+  loads `POSTS.json` from the bot directory (a read-only mount that it
+  never writes to), checks that every address is a well-formed
+  `https://x.com/<handle>/status/<id>` link, prints one verdict line
+  per post plus a summary, and then mirrors `POSTS.json` — unchanged
+  and with mode 0644 — into the output directory, the only place it is
+  allowed to write. The process exits 0 when all four posts validate
+  and non-zero otherwise.
+- `POSTS.json` — a small ledger of the form `{"posts": [...]}` holding
+  the addresses of our four quote posts, all of which are live on X.
 
-## Run it locally
+## Trying it locally
 
 ```sh
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-It exits 0 and prints `posts: N (N valid)` when `POSTS.json` is present
-and every listed address is valid; it exits 1 with a plain error when
-the file is missing, unparseable, holds more than 4 posts, or holds an
-invalid or duplicated address. Run it twice: both runs print the same
-lines and write the same bytes.
+A healthy run prints `post <id>: valid` once for each of the four
+posts, finishes with the line `posts: 4 (4 valid)`, leaves a copy of
+`POSTS.json` inside `out/`, and exits 0. Running it a second time
+produces exactly the same output and the same bytes.
