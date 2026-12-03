@@ -13,7 +13,8 @@ Entry for the make.fun bounty
 
 Up to 4 posts of our own on X, each one a quote of — or a direct reply
 to — a different recent post by [@makefunai](https://x.com/makefunai),
-posted from one public account and listed in `POSTS.json`. Each of our
+posted from one public account and listed in `POSTS.json`. This is the
+daily edition that opened on 2026-12-03 at 08:00 UTC. Each of our
 posts carries make.fun / @makefunai in its own words plus one of our
 make.fun play codes, and we like each @makefunai post we answer before
 submitting.
@@ -32,9 +33,9 @@ The 50 highest-scoring valid entries share the $100.
   prints a deterministic summary, and copies `POSTS.json` into the
   output directory only (the bot directory is a read-only mount and is
   never written to).
-- `POSTS.json` — the list of our X posts, `{"posts": [...]}`. Starts
-  empty; the real post addresses are filled in once the quotes are
-  posted on X.
+- `POSTS.json` — the list of our X posts, `{"posts": [...]}`. The four
+  quote posts are live on X and their addresses are the ones listed in
+  the file.
 
 ## Run it locally
 
